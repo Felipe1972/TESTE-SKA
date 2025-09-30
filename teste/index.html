@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle de Materiais</title>
+  <!-- Fonte Roboto -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset e base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      background: #2C2C3A;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding-left: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      background-color: #00C853;
+      padding: 0 12px;
+      height: 40px;
+      border-radius: 0 8px 8px 0;
+      margin-right: 12px;
+    }
+    .header-logo span.logo-text {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: black;
+      user-select: none;
+      margin-right: 8px;
+      font-family: monospace;
+    }
+    .header-logo span.logo-label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #00C853;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Layout principal */
+    .container {
+      flex: 1;
+      display: flex;
+      background: #2C2C3A;
+      min-height: 0; /* para flex children scroll */
+    }
+
+    /* Sidebar */
+    nav.sidebar {
+      background: #E0E0E0;
+      width: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      gap: 32px;
+      flex-shrink: 0;
+    }
+    nav.sidebar a {
+      color: black;
+      font-size: 1.8rem;
+      text-decoration: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    nav.sidebar a:hover {
+      color: #00C853;
+    }
+
+    /* Main content */
+    main.content {
+      flex: 1;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+    }
+    main.content h1 {
+      color: white;
+      font-weight: 700;
+      margin-bottom: 32px;
+      font-size: 2rem;
+      user-select: none;
+    }
+
+    /* Cards container */
+    .cards {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    /* Card */
+    .card {
+      background: #D9D9D9;
+      color: black;
+      border-radius: 12px;
+      width: 220px;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+    .card i {
+      font-size: 3.5rem;
+    }
+    .card span {
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    /* Footer */
+    footer {
+      height: 40px;
+      background: #00C853;
+      flex-shrink: 0;
+    }
+
+    /* Responsividade */
+    @media (max-width: 720px) {
+      nav.sidebar {
+        width: 56px;
+        padding: 12px 0;
+        gap: 24px;
+      }
+      nav.sidebar a {
+        font-size: 1.5rem;
+        width: 32px;
+        height: 32px;
+      }
+      main.content h1 {
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+      }
+      .cards {
+        gap: 16px;
+      }
+      .card {
+        width: 140px;
+        height: 140px;
+      }
+      .card i {
+        font-size: 2.5rem;
+      }
+      .card span {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-logo" aria-label="Logotipo Matéria Prima">
+      <span class="logo-text" aria-hidden="true">MP</span>
+      <span class="logo-label">Matéria Prima</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="sidebar" aria-label="Menu lateral">
+      <a href="#" title="Perfil" aria-label="Perfil">
+        <i class="fa-solid fa-user"></i>
+      </a>
+      <a href="#" title="Configurações" aria-label="Configurações">
+        <i class="fa-solid fa-gear"></i>
+      </a>
+      <a href="#" title="Home" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+      <a href="#" title="Notificações" aria-label="Notificações">
+        <i class="fa-solid fa-bell"></i>
+      </a>
+    </nav>
+
+    <main class="content" role="main">
+      <h1>Controle de Materiais</h1>
+      <section class="cards" aria-label="Seção de controle">
+        <article class="card" tabindex="0" role="button" aria-pressed="false" aria-label="Estoque">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span>Estoque</span>
+        </article>
+        <article class="card" tabindex="0" role="button" aria-pressed="false" aria-label="Materiais">
+          <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+          <span>Materiais</span>
+        </article>
+        <article class="card" tabindex="0" role="button" aria-pressed="false" aria-label="Fornecedores">
+          <i class="fa-solid fa-truck" aria-hidden="true"></i>
+          <span>Fornecedores</span>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer></footer>
+</body>
+</html>
